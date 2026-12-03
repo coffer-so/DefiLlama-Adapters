@@ -15,6 +15,12 @@ The protocol series starts on May 1 at 20:30 UTC, after the first daily sampling
 
 These are indexer USD valuations for historical reconciliation. The indexer can freeze a paused pool’s latest valuation and uses its own token price coverage. Check disputed dates against chain state before replacing published observations. DefiLlama’s current TVL adapter values vault-backed token amounts with its own pricing. The public pools feed can omit old on-chain accounts, so summing the sparse pool file does not reconstruct the protocol series.
 
+## Migration checkpoint
+
+The November 26 deployment recorded on-chain pool and vault reads for 43 pools on the original program at 22:01 UTC (reported slot 474308114). Across 187 pool/mint pairs, every positive book reserve has a vault balance. A second capture at 22:52 UTC (reported slot 474322391) had identical actual reserves, vault amounts and accrued protocol fees for all 187 pairs. During that interval 27 pools migrated to the v6.1 layout. These captures span RPC reads and cover only the original program. [Solana program](https://explorer.solana.com/address/8iQtGj9mcUfFUGaiCpPy89swC3s8YTC8FhVZWfgeZhwu)
+
+The pre-upgrade LP reserve per mint is the smaller of the book reserve and the vault balance after accrued protocol fees, floored at zero. Of 27 funded underlying mints, DefiLlama returned historical prices for 18, totalling **$41,157.13** on this program alone. Blank price fields denote missing quotes. The price request used Unix time 1795730496 and a one-hour search window. The CSV includes the timestamp of each returned quote. [Recorded reserves](migration-reserves.csv) · [Priced balances](migration-prices.csv) · [Example historical quote](https://coins.llama.fi/prices/historical/1795730496/solana:So11111111111111111111111111111111111111112?searchWidth=1h)
+
 ## Reproduce
 
 Run from this directory with Python 3.9 or later.
